@@ -49,19 +49,12 @@ $majors = array_values($majors);
           <span class="chip"><?= e($f['name']) ?></span>
         <?php endforeach; ?>
       </div>
-      <!-- Links to the major details and mini experiences. -->
-      <div class="btn-row">
-        <a class="btn btn-primary"
-           href="major-details.php?major=<?= e($m['slug']) ?>">
-          Explore this major
-        </a>
-        <a class="btn btn-soft"
-           href="experience.php?major=<?= e($m['slug']) ?>">
-          Try a mini experience
-        </a>
-      </div>
     </article>
     <?php endforeach; ?>
+  </div>
+  <!-- Link to all three mini experiences. -->
+  <div class="center" style="margin-top: 28px;">
+    <a class="btn btn-primary" href="experience.php">Try the Mini Experiences</a>
   </div>
 </section>
 <!-- Include the shared website footer. -->
