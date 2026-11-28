@@ -74,7 +74,6 @@ for (var level = 1; level <= 10; level++) {
     return course.course_type === type &&
       (!term || (course.name + ' ' + course.code).toLowerCase().includes(term));
   });
-
   found += electives.length;
   if (!electives.length && term) return;
 
@@ -84,7 +83,6 @@ for (var level = 1; level <= 10; level++) {
     (electives.length ? electives.map(card).join('') : '<p class="muted">No courses listed.</p>') +
     '</div></section>';
 });
-
 $('#planLevels').innerHTML = found || !term
   ? html
   : '<p class="muted">No matching courses found.</p>';

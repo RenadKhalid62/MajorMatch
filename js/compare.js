@@ -208,9 +208,9 @@ shared.sort(function (a, b) {
 different.sort(function (a, b) {
   return normalizeCode(a.code).localeCompare(normalizeCode(b.code));
 });
-
 sharedCount.textContent = shared.length;
 differCount.textContent = different.length;
+
 
 // Display shared courses.
 sharedList.innerHTML = shared.length
@@ -230,7 +230,6 @@ differList.innerHTML = different.length
           ? '<em>' + escapeHTML(major.toUpperCase()) + '</em>'
           : '';
       }).join('');
-
       return '<div class="course-row">' +
         '<span class="code">' + escapeHTML(course.code) + '</span>' +
         '<span>' + escapeHTML(course.name) + '</span>' +
@@ -253,13 +252,12 @@ return response.json();
 })
 .then(function (data) {
 if (!Array.isArray(data)) throw new Error('Invalid course data.');
-
   allCourses = data;
   render();
 })
 .catch(function (error) {
   console.error('Compare page error:', error);
-
+  
   sharedList.innerHTML =
     '<p class="warn">Could not load courses. Check the PHP server and course data.</p>';
 
