@@ -311,6 +311,7 @@ a {
   font-weight: bold;
   color: #4f46e5;
   margin: 10px 0 0 0;
+  text-align: center;
 }
 
 /* 5. Home Page (index.php) */
@@ -1138,4 +1139,13 @@ table.compare td.best {
 @media print {
   body { background-color: #ffffff; color: #000000; }
   .navbar, .footer, .btn, .nav-toggle { display: none; }
+}
+
+.elective-hours {
+    font-size: 20px;
+    color: #888;
+    font-weight: normal;
+    margin-top: -10px;
+    margin-bottom: 15px;
+    text-align: left;
 }
