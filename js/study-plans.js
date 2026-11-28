@@ -82,7 +82,6 @@ for (var level = 1; level <= 10; level++) {
     (list.length ? list.map(card).join('') : '<p class="muted">No courses listed.</p>') +
     '</div></section>';
 }
-
 // Display electives.
 ['major_elective', 'free_elective'].forEach(function (type) {
   var electives = mine.filter(function (course) {
@@ -93,16 +92,11 @@ for (var level = 1; level <= 10; level++) {
   found += electives.length;
   if (!electives.length && term) return;
 
-html += '<section class="level"><h3>' +
+  html += '<section class="level"><h3>' +
     (type === 'major_elective'
-      ? 'Major Electives (Major Requirements)'
-      : 'Free Electives (Category Requirements)') +
-    '</h3>' +
-    '<p class="elective-hours">' +
-    (type === 'major_elective'
-      ? electiveHours[current].major + ' Credit Hours'
-      : electiveHours[current].free + ' Credit Hours') +
-    '</p><div class="course-grid">' +
+      ? 'Major Electives (Major Requirements) (' + electiveHours[current].major + ' Credit Hours)'
+      : 'Free Electives (Category Requirements) (' + electiveHours[current].free + ' Credit Hours)') +
+    '</h3><div class="course-grid">' +
     (electives.length ? electives.map(card).join('') : '<p class="muted">No courses listed.</p>') +
     '</div></section>';
 });
