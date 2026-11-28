@@ -8,6 +8,21 @@ if (!MAJORS[current]) current = 'cs';
 
 var courses = [];
 
+var electiveHours = {
+  cs: {
+    major: 6,
+    free: 6
+  },
+  it: {
+    major: 12,
+    free: 6
+  },
+  ce: {
+    major: 9,
+    free: 6
+  }
+};
+
 // Create major buttons.
 Object.keys(MAJORS).forEach(function (major) {
 var btn = document.createElement('button');
@@ -45,7 +60,7 @@ var requiredCourses = mine.filter(function (course) {
 });
 
 $('#planSummary').textContent =
-  MAJORS[current].name + ' · ' + mine.length + ' courses';
+  MAJORS[current].name + ' · ' + requiredCourses.length + ' courses';
 
 var html = '';
 var found = 0;
@@ -74,18 +89,23 @@ for (var level = 1; level <= 10; level++) {
     return course.course_type === type &&
       (!term || (course.name + ' ' + course.code).toLowerCase().includes(term));
   });
+
   found += electives.length;
   if (!electives.length && term) return;
 
   html += '<section class="level"><h3>' +
-    (type === 'major_elective' ? 'Major Electives (Major Requirements)' : 'Free Electives (Category Requirements)') +
+    (type === 'major_elective'
+      ? 'Major Electives (Major Requirements) (' + electiveHours[current].major + ' Credit Hours)'
+      : 'Free Electives (Category Requirements) (' + electiveHours[current].free + ' Credit Hours)') +
     '</h3><div class="course-grid">' +
     (electives.length ? electives.map(card).join('') : '<p class="muted">No courses listed.</p>') +
     '</div></section>';
 });
+
 $('#planLevels').innerHTML = found || !term
   ? html
   : '<p class="muted">No matching courses found.</p>';
+
 }
 
 // Create a course card.
