@@ -79,19 +79,6 @@ var topicRules = [
 { topic: 'Systems', words: ['نظام التشغيل', 'النظم', 'Systems', 'Operating System'] }
 ];
 
-var COMPARE_ROWS = [
-  { topic: "Programming", cs: 5, it: 4, ce: 3 },
-  { topic: "AI / Machine Learning", cs: 4, it: 2, ce: 4 },
-  { topic: "Web", cs: 3, it: 4, ce: 1 },
-  { topic: "Networks", cs: 2, it: 3, ce: 1 },
-  { topic: "Security", cs: 2, it: 3, ce: 1},
-  { topic: "Hardware / Embedded", cs: 1, it: 0, ce: 5 },
-  { topic: "Robotics / Control", cs: 1, it: 0, ce: 5 },
-  { topic: "Databases", cs: 2, it: 5, ce: 2 },
-  { topic: "Mathematics", cs: 4, it: 2, ce: 4 },
-  { topic: "Systems", cs: 3, it: 3, ce: 4 }
-];
-
 // Count courses that match each topic.
 function coverage(major, rule) {
   var row = COMPARE_ROWS.find(function (item) {
@@ -221,9 +208,9 @@ shared.sort(function (a, b) {
 different.sort(function (a, b) {
   return normalizeCode(a.code).localeCompare(normalizeCode(b.code));
 });
-
 sharedCount.textContent = shared.length;
 differCount.textContent = different.length;
+
 
 // Display shared courses.
 sharedList.innerHTML = shared.length
@@ -243,7 +230,6 @@ differList.innerHTML = different.length
           ? '<em>' + escapeHTML(major.toUpperCase()) + '</em>'
           : '';
       }).join('');
-
       return '<div class="course-row">' +
         '<span class="code">' + escapeHTML(course.code) + '</span>' +
         '<span>' + escapeHTML(course.name) + '</span>' +
@@ -266,13 +252,12 @@ return response.json();
 })
 .then(function (data) {
 if (!Array.isArray(data)) throw new Error('Invalid course data.');
-
   allCourses = data;
   render();
 })
 .catch(function (error) {
   console.error('Compare page error:', error);
-
+  
   sharedList.innerHTML =
     '<p class="warn">Could not load courses. Check the PHP server and course data.</p>';
 

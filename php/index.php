@@ -1,4 +1,3 @@
-
 <?php
 // Set the page title and mark the current page as Home.
 $page_title = 'Major Match';
