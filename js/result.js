@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var html = '<div class="result-top card"><div class="result-icon">' + MAJORS[top.slug].icon + '</div>' +
     '<p class="eyebrow">Top match</p><h2>' + MAJORS[top.slug].name + '</h2><p class="muted">' + MAJORS[top.slug].ar + '</p>' +
     '<div class="big-pct">' + top.pct + '% <small>match</small></div><p>' + why + '</p>' +
-    '<a class="btn btn-primary" href="major-details.php?major=' + top.slug + '">Explore this major</a> ' +
+    '<a class="btn btn-primary" href="majors.php">Explore majors</a> ' +
     '<a class="btn btn-soft" href="compare.php?majors=' + res.majors.slice(0, 3).map(function (m) {
       return m.slug;
     }).join(',') + '">Compare top majors</a></div>';
@@ -38,8 +38,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }).join('') + '</div>' +
     '<div class="card"><h3>Other majors you may enjoy</h3>' +
     res.majors.slice(1).map(function (m) {
-      return '<a class="other-major" href="major-details.php?major=' + m.slug + '"><span>' + MAJORS[m.slug].icon + ' ' + MAJORS[m.slug].name + '</span><b>' + m.pct + '%</b></a>';
-    }).join('') + '</div></div>';
+      return '<div class="other-major"><span>' + MAJORS[m.slug].icon + ' ' + MAJORS[m.slug].name + '</span><b>' + m.pct + '%</b></div>';
 
   box.innerHTML = html;
 });
