@@ -247,10 +247,11 @@ function initInterestCards() {
           ? 'Strong link'
           : (it.majors[m] === 2 ? 'Good link' : 'Some link');
         // Create a link to the related major
-        html += '<a class="chip chip-link" href="major-details.php?major=' +
-          m + '">' + MAJORS[m].icon + ' ' +
-          MAJORS[m].name + ' <small>· ' + strength +
-          '</small></a>';
+        
+      html += '<span class="chip">' + MAJORS[m].icon + ' ' +
+  MAJORS[m].name + ' <small>· ' + strength +
+  '</small></span>';
+
       });
     // Display interest description
     html += '</div><p class="muted">' + it.note + '</p>';
