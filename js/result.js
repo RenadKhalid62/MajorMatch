@@ -39,6 +39,7 @@ document.addEventListener('DOMContentLoaded', function () {
     '<div class="card"><h3>Other majors you may enjoy</h3>' +
     res.majors.slice(1).map(function (m) {
       return '<div class="other-major"><span>' + MAJORS[m.slug].icon + ' ' + MAJORS[m.slug].name + '</span><b>' + m.pct + '%</b></div>';
-
+    }).join('') + '</div></div>';
+      
   box.innerHTML = html;
 });
